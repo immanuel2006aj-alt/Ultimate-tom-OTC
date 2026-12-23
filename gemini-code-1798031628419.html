@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ultimate Tom | Vision Engine</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #1A0505;
+            color: #FFD700;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+        #webcam {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+        }
+        #brand {
+            position: fixed;
+            top: 12px;
+            left: 16px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #FFD700;
+            background: rgba(74, 14, 14, 0.85);
+            border: 1px solid #D4AF37;
+            padding: 5px 12px;
+            border-radius: 6px;
+            z-index: 15;
+            text-transform: uppercase;
+        }
+        #soundBtn {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #FFD700;
+            background: rgba(74, 14, 14, 0.85);
+            border: 1px solid #FFD700;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 15;
+        }
+        #signal {
+            position: fixed;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 260px;
+            max-width: 90vw;
+            font-size: 2.2rem;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(139, 30, 30, 0.92), rgba(74, 14, 14, 0.95));
+            border: 3px solid #FFD700;
+            color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.45), inset 0 0 12px rgba(212, 175, 55, 0.25);
+            z-index: 10;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+        }
+        #reticle {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72vw;
+            height: 40vh;
+            border: 2px dashed rgba(255, 215, 0, 0.65);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.28);
+        }
+        #hud {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92vw;
+            max-width: 480px;
+            background: linear-gradient(135deg, rgba(74, 14, 14, 0.92), rgba(26, 5, 5, 0.95));
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            padding: 10px 14px;
+            z-index: 15;
+            font-size: 0.85rem;
+            color: #FFD700;
+        }
+        .bar-wrap {
+            width: 100%;
+            height: 10px;
+            background: #2A0A0A;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            margin: 6px 0;
+            border: 1px solid #D4AF37;
+        }
+        #buyBar {
+            height: 100%;
+            width: 50%;
+            background: #00C853;
+            transition: width 0.2s ease;
+        }
+        #sellBar {
+            height: 100%;
+            width: 50%;
+            background: #D50000;
+            transition: width 0.2s ease;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="brand">Ultimate Tom</div>
+    <button id="soundBtn">AUDIO: ON</button>
+
+    <div id="signal">Sensing Market... ⏳</div>
+    <div id="reticle"></div>
+
+    <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="analysisCanvas"></canvas>
+
+    <div id="hud">
+        <div class="stats-row">
+            <span id="buyPct">BUY: 0%</span>
+            <span id="confText">CONF: 0%</span>
+            <span id="sellPct">SELL: 0%</span>
+        </div>
+        <div class="bar-wrap">
+            <div id="buyBar"></div>
+            <div id="sellBar"></div>
+        </div>
+        <div id="historyText">FRAMES: 0 / 12</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
